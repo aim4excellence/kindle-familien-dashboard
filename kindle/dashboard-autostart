@@ -1,0 +1,13 @@
+#!/bin/sh
+# /etc/init.d/dashboard-autostart - startet kindle-dash nach dem Hochfahren.
+# Abschalten: Datei /mnt/us/dashboard/KEIN_AUTOSTART anlegen.
+case "$1" in
+  start)
+    (
+      sleep 90
+      [ -f /mnt/us/dashboard/KEIN_AUTOSTART ] && exit 0
+      /mnt/us/dashboard/start.sh
+    ) >/dev/null 2>&1 &
+    ;;
+esac
+exit 0

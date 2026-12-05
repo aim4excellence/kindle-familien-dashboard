@@ -1,0 +1,4 @@
+# Alle Textdateien mit Unix-Zeilenenden (LF) – der Kindle und Linux-Server brauchen das,
+# auch wenn das Repository unter Windows geklont wird.
+* text=auto eol=lf
+*.png binary

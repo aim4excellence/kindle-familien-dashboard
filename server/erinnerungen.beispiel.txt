@@ -1,0 +1,21 @@
+# Erinnerungen fürs Kindle-Dashboard (unten als schwarze Balken, höchstens 2)
+#
+# So geht's: Diese Datei kopieren und die Kopie "erinnerungen.txt" nennen.
+#
+# Format:  WANN: Text
+#   Di: ...                 jeden Dienstag
+#   Mo,Mi: ...              Montag und Mittwoch
+#   Mo-Fr: ...              Montag bis Freitag
+#   2026-12-24: ...         genau an diesem Datum
+#   24.12.: ...             jedes Jahr am 24.12.
+#
+# Gibt es für einen Tag einen Datumseintrag, werden an diesem Tag
+# die Wochentagseinträge NICHT gezeigt.
+# Zeilen mit # am Anfang sind Kommentare und werden nicht angezeigt.
+
+# Beispiele – einfach durch eigene ersetzen oder mit # abschalten:
+Mi: Sportbeutel mitnehmen
+Fr: Bücherei-Bücher zurückgeben
+Mo-Fr: Brotdosen einpacken
+24.12.: Frohe Weihnachten!
+31.12.: Guten Rutsch!

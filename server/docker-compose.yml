@@ -1,0 +1,19 @@
+services:
+  kindle-dashboard:
+    build: .
+    container_name: kindle-dashboard
+    restart: unless-stopped
+    ports:
+      # Erreichbar unter http://<Adresse-dieses-Rechners>:8080/
+      # Wer zugreifen darf, steht in config.php unter 'erlaubte_ips'.
+      - "8080:80"
+    volumes:
+      # Diese zwei Dateien kannst du ohne Neustart ändern.
+      # Sie müssen VOR dem ersten Start existieren (Kopie der *.beispiel-Dateien).
+      - ./config.php:/app/config.php:ro
+      - ./erinnerungen.txt:/app/erinnerungen.txt:ro
+      # Zwischenspeicher für Kalender und Wetter (überlebt Neustarts)
+      - cache:/app/cache
+
+volumes:
+  cache:

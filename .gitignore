@@ -1,0 +1,7 @@
+# Eigene Einstellungen – enthalten Geheimnisse (Kalender-Adresse, Home-Assistant-Token)
+server/config.php
+server/erinnerungen.txt
+server/ha-token.txt
+*.local
+# Downloads für den Kindle (fremde Programme, nicht mitliefern)
+downloads/
