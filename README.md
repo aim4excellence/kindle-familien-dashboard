@@ -1,5 +1,7 @@
 # Kindle-Familien-Dashboard
 
+[![Prüfen und veröffentlichen](https://github.com/locorida/kindle-familien-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/locorida/kindle-familien-dashboard/actions/workflows/ci.yml)
+
 Ein alter Kindle hängt an der Wand und zeigt jeden Morgen, was der Tag bringt: Termine aus dem Familienkalender, Wetter mit Regenhinweis, was die Kinder anziehen sollen, Erinnerungen wie „Sportbeutel mitnehmen“ und amtliche Unwetterwarnungen. Er aktualisiert sich jede Stunde von selbst, nachts schläft er. Eine Akkuladung hält rund einen Monat.
 
 | Ein normaler Tag | Bei Schnee | Tasten-Übersicht | Nachts |
@@ -79,6 +81,16 @@ Lass dir unterwegs ruhig erklären, *warum* ein Schritt nötig ist – dann kann
 | **Magnetbefestigung** (Magnetplättchen auf der Rückseite, Gegenstück an Wand, Kühlschrank oder Metalltafel) | Mit einem Griff ab- und wieder angesetzt | Magnete nur auf die Rückseite. Neuere Kindle-Modelle haben einen Sensor für Schutzhüllen, den ein Magnet schlafen schicken kann – dort die Position ausprobieren. Der Kindle 4 hat keinen solchen Sensor. |
 
 Die Tasten am Rand und der Ein-/Ausschalter sollten erreichbar bleiben, wenn du blättern oder schalten möchtest.
+
+## Qualität und Wartung
+
+Bei jeder Änderung prüft GitHub automatisch:
+
+- **Tests** (PHPUnit): Kalender-Serien und Ausnahmen, Erinnerungen, Anzieh-Regeln, IP-Freigabe, Tastenzuordnung, Beispielwetter – und ob das gezeichnete Bild genau das Format hat, das der Kindle anzeigen kann (600 × 800, 16 Graustufen). Die Testbilder hängen zum Ansehen am Lauf.
+- **ShellCheck** für die Skripte auf dem Kindle.
+- **gitleaks**: dass kein Zugangsschlüssel und keine Kalender-Adresse ins Repository geraten ist.
+- Danach wird das **fertige Docker-Image** für PC, NAS und Raspberry Pi gebaut (`ghcr.io/locorida/kindle-familien-dashboard`).
+- **Dependabot** meldet neue Versionen von PHP und den verwendeten Werkzeugen.
 
 ## Akkulaufzeit (gemessen)
 

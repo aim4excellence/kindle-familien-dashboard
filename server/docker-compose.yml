@@ -1,5 +1,8 @@
 services:
   kindle-dashboard:
+    # Fertiges Image von GitHub (amd64, arm64, armv7):  docker compose pull && docker compose up -d
+    # Selbst bauen aus diesem Ordner:                    docker compose up -d --build
+    image: ghcr.io/locorida/kindle-familien-dashboard:latest
     build: .
     container_name: kindle-dashboard
     restart: unless-stopped

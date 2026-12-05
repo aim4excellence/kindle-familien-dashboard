@@ -74,12 +74,19 @@ erinnerungen.txt ───────┘                                       
 
 ## Änderungen prüfen
 
+Automatisch: GitHub Actions (`.github/workflows/ci.yml`) führt bei jedem Push PHPUnit, ShellCheck und gitleaks aus und veröffentlicht auf `main` das Image `ghcr.io/locorida/kindle-familien-dashboard` (amd64, arm64, armv7). Die gezeichneten Testbilder hängen als Artefakt „dashboard-bilder“ am Lauf.
+
+Lokal (Docker genügt, PHP muss nicht installiert sein):
+
 ```
 cd server
-docker compose up -d --build
-docker exec kindle-dashboard php -l /app/config.php
-docker exec kindle-dashboard php /app/test/ical-test.php      # muss "Alle Tests bestanden." melden
+docker compose build
+docker run --rm -v "$PWD:/app" -w /app composer:2 install --ignore-platform-req=ext-gd
+docker run --rm -v "$PWD:/src" -w /src ghcr.io/locorida/kindle-familien-dashboard:latest vendor/bin/phpunit
+docker run --rm -v "$PWD/..:/mnt" -w /mnt koalaman/shellcheck:v0.11.0 -x -s sh kindle/dash.sh kindle/restart.sh kindle/dashboard-autostart kindle/local/env.sh kindle/local/fetch-dashboard.sh
 ```
+
+Die Tests liegen in `server/tests/` (Kalender, Regeln, Home Assistant ohne Netz, Bildformat). Neue Funktionen bekommen dort einen Test; die Bilder landen in `server/build/`.
 
 Dann `http://SERVER-IP:8080/dashboard.php?debug` (Daten) und `…/dashboard.php` (Bild) ansehen. Bei Layout-Änderungen mehrere Tage prüfen (`?datum=`), auch einen mit vielen Terminen, Regen, Schnee und `?tasten=1`.
 

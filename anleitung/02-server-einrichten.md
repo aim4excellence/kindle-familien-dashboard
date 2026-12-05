@@ -49,10 +49,13 @@ cp erinnerungen.beispiel.txt erinnerungen.txt
 Im Ordner `server`:
 
 ```
-docker compose up -d --build
+docker compose pull
+docker compose up -d
 ```
 
-Beim ersten Mal dauert das einige Minuten (Docker lädt PHP herunter und baut das Programm). `-d` heißt: läuft im Hintergrund weiter, auch nach einem Neustart des Servers.
+`pull` lädt das **fertige Programm** von GitHub (es gibt es für normale PCs, NAS und Raspberry Pi). `-d` heißt: läuft im Hintergrund weiter, auch nach einem Neustart des Servers.
+
+*Lieber selbst bauen?* Statt der beiden Zeilen `docker compose up -d --build` – dann baut Docker das Programm aus den Dateien in diesem Ordner. Das dauert beim ersten Mal einige Minuten.
 
 ## 2.5 Im Browser prüfen
 
@@ -81,7 +84,8 @@ Endet mit „Alle Tests bestanden.“
 |---|---|
 | `docker compose logs -f` | Meldungen des Servers ansehen (Ende mit Strg+C) |
 | `docker compose restart` | Neu starten |
-| `docker compose up -d --build` | Nach einem Update neu bauen |
+| `docker compose pull && docker compose up -d` | Auf die neueste Version aktualisieren |
+| `docker compose up -d --build` | Selbst gebaute Fassung nach einer Änderung neu bauen |
 | `docker compose down` | Anhalten und entfernen (deine Einstellungen bleiben) |
 | `docker exec kindle-dashboard php -l /app/config.php` | Prüft `config.php` auf Tippfehler |
 
