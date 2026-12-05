@@ -51,7 +51,23 @@ Das Wetter kommt aus **Home Assistant** – damit zeigen Dashboard, Sprachassist
 
 **Unwetterwarnungen (Deutschland):** In Home Assistant die Integration **„Deutscher Wetterdienst (DWD) Wetterwarnungen“** für deinen Ort hinzufügen. Sie legt zwei Sensoren an (aktuelle Warnstufe, Vorwarnstufe). Deren Namen in `'ha_warnungen'` eintragen. Gilt eine Warnung, erscheint unten ein schwarzer Balken „⚠ Warnung vor Frost“.
 
-**Ohne Home Assistant:** Mit `'beispieldaten' => true` zeigt das Dashboard erfundenes Wetter, mit `false` bleibt der Bereich leer. Eine direkte Wetterquelle ohne Home Assistant ist eine gute Erweiterung (siehe `AGENTS.md`, Abschnitt „Ideen“).
+**Ohne Home Assistant:** Mit `'beispieldaten' => true` zeigt das Dashboard erfundenes Wetter, mit `false` bleibt der Bereich leer.
+
+### Woher das Wetter kommt – und welche Alternativen es gibt
+
+Das Dashboard fragt **nicht selbst** einen Wetterdienst ab, sondern **Home Assistant**. Home Assistant ist hier nur der Vermittler; welcher Wetterdienst dahinter steckt, entscheidest du dort. Bei einer neuen Installation ist das **Met.no** (norwegischer Wetterdienst, kostenlos).
+
+**Weg 1 – anderer Anbieter in Home Assistant (ohne Programmieren).** Home Assistant bringt Integrationen für viele Wetterdienste mit, z. B. Open-Meteo, OpenWeatherMap, AccuWeather, Pirate Weather oder Tomorrow.io. Manche sind kostenlos ohne Anmeldung, andere brauchen einen kostenlosen oder kostenpflichtigen API-Schlüssel des Anbieters. Vorgehen: in Home Assistant unter Einstellungen → Geräte & Dienste → „Integration hinzufügen“ den Dienst einrichten, dann dessen `weather.…`-Entität in `config.php` bei `'ha_wetter'` eintragen. Mehr ist nicht nötig, solange die Integration eine Tages- und Stundenvorhersage liefert.
+
+**Weg 2 – Wetterdienst direkt abfragen (ohne Home Assistant, mit Programmieren).** Dafür muss `server/lib/wetter.php` um eine zweite Quelle erweitert werden. Geeignete Angebote:
+
+| Anbieter | Kosten | Schlüssel nötig? |
+|---|---|---|
+| Open-Meteo (open-meteo.com) | kostenlos für private Nutzung | nein |
+| Bright Sky (brightsky.dev) – Daten des Deutschen Wetterdienstes | kostenlos | nein |
+| OpenWeatherMap, WeatherAPI.com, Tomorrow.io, Pirate Weather | kostenloses Kontingent, darüber kostenpflichtig | ja |
+
+Die Bedingungen ändern sich gelegentlich – vor der Wahl auf der Seite des Anbieters nachlesen. Einen API-Schlüssel behandelst du wie das Home-Assistant-Token: nur in `config.php`, nie ins Repository. Diese Erweiterung ist eine gute Aufgabe für einen KI-Assistenten; was die neue Quelle liefern muss, steht in `AGENTS.md` unter „Wetter aus einer anderen Quelle“.
 
 ## Erinnerungen
 

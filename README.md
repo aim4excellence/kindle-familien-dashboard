@@ -30,8 +30,8 @@ Weil der Kindle selbst nichts rechnet, braucht er kaum Strom. E-Ink-Displays ver
 | **Ein Rechner, der dauernd läuft** | Raspberry Pi (ab Modell 3), ein NAS mit Docker (z. B. Synology), ein Mini-PC oder ein Home-Assistant-Server. Er muss **Docker** können. |
 | **WLAN** | Kindle und Server im selben Heimnetz. |
 | **Ein Windows-, Mac- oder Linux-Rechner** für die Einrichtung | Mit USB-Kabel für den Kindle. |
-| *Optional:* **Home Assistant** | Für echtes Wetter, Unwetterwarnungen und das Schalten von Licht und Rollos per Kindle-Taste. Ohne Home Assistant gibt es Termine und Erinnerungen; das Wetter bleibt leer (oder zeigt Beispielwetter). |
-| *Optional:* Klettstreifen oder ein Bilderrahmen | Für die Wand. |
+| *Optional:* **Home Assistant** | Für echtes Wetter, Unwetterwarnungen und das Schalten von Licht und Rollos per Kindle-Taste. Das Wetter kommt über Home Assistant; welcher Wetterdienst dahinter steckt, wählst du dort. Ohne Home Assistant gibt es Termine und Erinnerungen, das Wetter bleibt leer oder zeigt Beispielwetter – andere Quellen siehe [Schritt 4](anleitung/04-anpassen.md#woher-das-wetter-kommt--und-welche-alternativen-es-gibt). |
+| *Optional:* Befestigung | Klettstreifen, Bilderrahmen oder Magnetbefestigung – siehe [Befestigung](#befestigung). |
 
 **Zeitaufwand:** etwa 2–3 Stunden beim ersten Mal. Programmieren musst du nicht. Du kopierst Dateien, trägst ein paar Werte in Textdateien ein und tippst einige Befehle ab, die hier vollständig stehen.
 
@@ -69,6 +69,16 @@ Lass dir unterwegs ruhig erklären, *warum* ein Schritt nötig ist – dann kann
 | `kindle/` | Die Dateien für den Kindle (Ergänzungen zu *kindle-dash*). Einstellungen in `kindle/local/env.sh`. |
 | `bilder/` | Die Bilder dieser Seite. |
 | `AGENTS.md` | Hinweise für KI-Assistenten. |
+
+## Befestigung
+
+| Art | Vorteil | Achte auf |
+|---|---|---|
+| **Klettstreifen** (selbstklebend, auf Rückseite und Wand) | Günstig, unsichtbar, Kindle lässt sich zum Laden abnehmen | Klebstoff kann Tapete oder Rückseite beschädigen; ablösbare Streifen nehmen. |
+| **Bilderrahmen** (Passepartout-Ausschnitt ca. 9 × 12 cm für das Display) | Sieht aus wie ein Bild, verdeckt Rand und Tasten | Ein-/Ausschalter und USB-Buchse sitzen unten – Aussparung oder abnehmbare Rückwand einplanen, sonst kein Blättern und kein Laden. |
+| **Magnetbefestigung** (Magnetplättchen auf der Rückseite, Gegenstück an Wand, Kühlschrank oder Metalltafel) | Mit einem Griff ab- und wieder angesetzt | Magnete nur auf die Rückseite. Neuere Kindle-Modelle haben einen Sensor für Schutzhüllen, den ein Magnet schlafen schicken kann – dort die Position ausprobieren. Der Kindle 4 hat keinen solchen Sensor. |
+
+Die Tasten am Rand und der Ein-/Ausschalter sollten erreichbar bleiben, wenn du blättern oder schalten möchtest.
 
 ## Akkulaufzeit (gemessen)
 

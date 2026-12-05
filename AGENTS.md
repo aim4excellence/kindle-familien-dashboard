@@ -83,8 +83,17 @@ docker exec kindle-dashboard php /app/test/ical-test.php      # muss "Alle Tests
 
 Dann `http://SERVER-IP:8080/dashboard.php?debug` (Daten) und `…/dashboard.php` (Bild) ansehen. Bei Layout-Änderungen mehrere Tage prüfen (`?datum=`), auch einen mit vielen Terminen, Regen, Schnee und `?tasten=1`.
 
+## Wetter aus einer anderen Quelle
+
+Das Wetter kommt ausschließlich aus Home Assistant (`ha_vorhersage()` ruft `weather.get_forecasts` für `daily` und `hourly` auf, `ha_holen()` liest den aktuellen Zustand). Welcher Wetterdienst dahinter steckt, legt die Home-Assistant-Integration fest.
+
+- **Ohne Code:** anderen Anbieter als Integration in Home Assistant einrichten und dessen Entität in `'ha_wetter'` eintragen.
+- **Mit Code (ohne Home Assistant):** eine zweite Quelle in `server/lib/wetter.php` ergänzen, umschaltbar über einen neuen Schlüssel in `config.beispiel.php` (z. B. `'wetter_quelle' => 'home-assistant' | 'open-meteo' | …`). Kandidaten: Open-Meteo, Bright Sky (DWD-Daten) – beide ohne Schlüssel –, oder schlüsselpflichtige Dienste mit Gratis-Kontingent (OpenWeatherMap, WeatherAPI.com, Tomorrow.io, Pirate Weather). Ein Schlüssel gehört in `config.php`, nie in den Code. Abrufe über `hole_mit_cache()` führen, damit der Zwischenspeicher und die Offline-Anzeige weiter greifen.
+
+Vertrag: `wetter_laden($config, $tag)` gibt ein Array zurück mit `da` (bool), `status`, `fehler`, `stand`, `ausserhalb`, und bei `da = true` zusätzlich `code`, `beschreibung`, `symbol` (einer von `sonne`, `teilweise`, `wolke`, `regen`, `schnee`, `gewitter`, `nebel`), `hoch`, `tief` (ganze °C), `regen` (mm tagsüber), `schnee` (bool), `jetzt` (aktuelle °C nur für heute, sonst `null`), `hinweis` („Regen ab 15 Uhr“ oder leer) und `stunden` (Stunde → `regen`, `code`, `schnee`). Die Wetterzustände der neuen Quelle auf `WETTER_ZUSTAENDE` abbilden. Unwetterwarnungen (`dwd_warnungen()`) sind davon getrennt.
+
 ## Ideen für Erweiterungen
 
-- **Wetter ohne Home Assistant**, z. B. über Open-Meteo (kostenlos, ohne Schlüssel) als zweite Quelle in `wetter.php`, umschaltbar in `config.php`.
+- **Wetter ohne Home Assistant** – siehe Abschnitt oben.
 - Andere Kindle-Modelle (Bildgröße und Tastencodes als Einstellung).
 - Akku-Warnung: `kindle/local/low-battery.sh` (aus kindle-dash) könnte eine Home-Assistant-Benachrichtigung auslösen.
