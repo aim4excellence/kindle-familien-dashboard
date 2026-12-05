@@ -2,7 +2,9 @@
 
 **Ziel:** Der Kindle lässt fremde Programme zu (Jailbreak) und ist im Heimnetz per SSH erreichbar – das ist eine Fernsteuerung über die Kommandozeile, mit der du später Dateien und Einstellungen prüfen kannst.
 
-**Dauer:** ca. 45 Minuten · **Du brauchst:** Kindle 4, USB-Kabel, einen Rechner.
+**Dauer:** ca. 45 Minuten · **Du brauchst:** Kindle 4, Micro-USB-**Datenkabel** (ein reines Ladekabel reicht nicht), einen Rechner.
+
+> **Kindle erscheint nicht als Laufwerk?** Fast immer liegt es am Kabel: Es kann nur laden. Ein anderes Kabel probieren, z. B. eines, mit dem schon einmal Fotos vom Handy kopiert wurden.
 
 > **Prüfe zuerst die Firmware:** Kindle → Menü → Einstellungen → Menü → „Geräteinformationen“. Dort muss **4.1.x** stehen (z. B. 4.1.4). Bei anderen Versionen funktioniert dieser Jailbreak nicht.
 

@@ -29,9 +29,10 @@ Weil der Kindle selbst nichts rechnet, braucht er kaum Strom. E-Ink-Displays ver
 | Was | Hinweis |
 |---|---|
 | **Kindle 4** (2011, „Kindle“ ohne Touch, mit 5-Wege-Taste, Firmware 4.1.x) | Gebraucht für 10–25 € zu bekommen. Getestet ist nur dieses Modell. Andere Modelle gehen grundsätzlich auch, brauchen aber einen anderen Jailbreak. |
-| **Ein Rechner, der dauernd läuft** | Raspberry Pi (ab Modell 3), ein NAS mit Docker (z. B. Synology), ein Mini-PC oder ein Home-Assistant-Server. Er muss **Docker** können. |
+| **Ein Rechner, der dauernd läuft** | Raspberry Pi (ab Modell 3), ein NAS mit Docker (z. B. Synology), ein Mini-PC oder ein Server, auf dem Home Assistant schon in Docker läuft. Er muss **Docker** können (Home Assistant OS kann das nicht). |
 | **WLAN** | Kindle und Server im selben Heimnetz. |
-| **Ein Windows-, Mac- oder Linux-Rechner** für die Einrichtung | Mit USB-Kabel für den Kindle. |
+| **Ein Windows-, Mac- oder Linux-Rechner** für die Einrichtung | Zum Kopieren der Dateien auf den Kindle und für SSH. |
+| **Micro-USB-Kabel** (Datenkabel) | Für den Jailbreak, zum Kopieren der Dateien und zum Laden. Achtung: Viele Kabel aus Ladegeräten können nur laden, keine Daten übertragen – dann erscheint der Kindle nicht als Laufwerk am Rechner. |
 | *Optional:* **Home Assistant** | Für echtes Wetter, Unwetterwarnungen und das Schalten von Licht und Rollos per Kindle-Taste. Das Wetter kommt über Home Assistant; welcher Wetterdienst dahinter steckt, wählst du dort. Ohne Home Assistant gibt es Termine und Erinnerungen, das Wetter bleibt leer oder zeigt Beispielwetter – andere Quellen siehe [Schritt 4](anleitung/04-anpassen.md#woher-das-wetter-kommt--und-welche-alternativen-es-gibt). |
 | *Optional:* Befestigung | Klettstreifen, Bilderrahmen oder Magnetbefestigung – siehe [Befestigung](#befestigung). |
 
