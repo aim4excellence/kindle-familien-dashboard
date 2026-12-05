@@ -1,0 +1,17 @@
+version: 2
+updates:
+  # PHP-Basis-Image (Sicherheitsupdates von PHP und Apache)
+  - package-ecosystem: docker
+    directory: /server
+    schedule:
+      interval: weekly
+  # Test-Abhängigkeiten (PHPUnit)
+  - package-ecosystem: composer
+    directory: /server
+    schedule:
+      interval: monthly
+  # Versionen der GitHub Actions
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

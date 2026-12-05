@@ -1,0 +1,24 @@
+{
+    "name": "locorida/kindle-familien-dashboard",
+    "description": "Bild-Generator für das Kindle-Familien-Dashboard. Composer wird nur für die Tests gebraucht, der Server selbst läuft ohne Abhängigkeiten.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.3",
+        "ext-gd": "*",
+        "ext-mbstring": "*",
+        "ext-curl": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^12"
+    },
+    "config": {
+        "platform": {
+            "php": "8.3.0"
+        },
+        "sort-packages": true
+    },
+    "scripts": {
+        "test": "phpunit"
+    }
+}

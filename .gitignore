@@ -5,3 +5,7 @@ server/ha-token.txt
 *.local
 # Downloads für den Kindle (fremde Programme, nicht mitliefern)
 downloads/
+# Test-Werkzeuge und -Ergebnisse
+server/vendor/
+server/build/
+server/.phpunit.cache/

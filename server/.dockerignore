@@ -1,0 +1,10 @@
+# Nur Programm, Beispiel- und Testdaten gehören ins Image – keine eigenen Einstellungen.
+config.php
+erinnerungen.txt
+ha-token.txt
+vendor/
+build/
+tests/
+.phpunit.cache/
+composer.*
+phpunit.xml.dist

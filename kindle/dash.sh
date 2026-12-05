@@ -164,7 +164,8 @@ rtc_sleep() {
   if [ "$DEBUG" = true ]; then
     sleep "$duration"
   else
-    # shellcheck disable=SC2039
+    # echo -n versteht die BusyBox-Shell des Kindle; so steht es auch im Original von kindle-dash.
+    # shellcheck disable=SC2039,SC3037
     [ "$(cat "$RTC")" -eq 0 ] && echo -n "$duration" >"$RTC"
     echo "mem" >/sys/power/state
   fi
